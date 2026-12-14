@@ -51,25 +51,3 @@ export function handleAnthropicError(error: unknown): NextResponse {
     { status: 500 }
   )
 }
-
-// Exponential backoff retry for rate limit errors on parallel agent calls.
-export async function withRetry<T>(
-  fn: () => Promise<T>,
-  retries = 3,
-  delayMs = 1000
-): Promise<T> {
-  for (let attempt = 0; attempt < retries; attempt++) {
-    try {
-      return await fn()
-    } catch (error) {
-      if (error instanceof Anthropic.RateLimitError && attempt < retries - 1) {
-        await new Promise(resolve =>
-          setTimeout(resolve, delayMs * Math.pow(2, attempt))
-        )
-        continue
-      }
-      throw error
-    }
-  }
-  throw new Error('Max retries exceeded')
-}
