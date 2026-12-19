@@ -1,27 +1,5 @@
 import type { FindingSeverity, FindingStatus, OverallRiskRating } from '@/types'
 
-/** Merge Tailwind class strings — drop-in cn() without a dep on clsx. */
-export function cn(...classes: (string | undefined | null | false)[]): string {
-  return classes.filter(Boolean).join(' ')
-}
-
-/** Format a number as USD currency using DM Mono conventions. */
-export function formatCurrency(value: number | null | undefined, decimals = 0): string {
-  if (value == null) return '—'
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(value)
-}
-
-/** Format a decimal (0.02) as a percentage string ("2.00%"). */
-export function formatPercent(value: number | null | undefined, decimals = 2): string {
-  if (value == null) return '—'
-  return `${(value * 100).toFixed(decimals)}%`
-}
-
 /** Format an ISO date string as "December 31, 2024". */
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return '—'
